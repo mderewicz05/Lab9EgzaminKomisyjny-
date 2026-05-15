@@ -1,0 +1,70 @@
+﻿@model Lab9EgzaminKomisyjny.Models.WniosekEgzaminKomisyjny
+
+@{
+    ViewData["Title"] = "Szczegóły wniosku";
+}
+
+<div class="container mt-4">
+    <h1>Szczegóły wniosku</h1>
+
+    <div class="card shadow-sm mt-4">
+        <div class="card-header">
+            <strong>@Model.Imie @Model.Nazwisko</strong>
+        </div>
+
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-4">Miejscowość</dt>
+                <dd class="col-sm-8">@Model.Miejscowosc</dd>
+
+                <dt class="col-sm-4">Data złożenia</dt>
+                <dd class="col-sm-8">@Model.DataZlozenia.ToString("dd.MM.yyyy")</dd>
+
+                <dt class="col-sm-4">Imię</dt>
+                <dd class="col-sm-8">@Model.Imie</dd>
+
+                <dt class="col-sm-4">Nazwisko</dt>
+                <dd class="col-sm-8">@Model.Nazwisko</dd>
+
+                <dt class="col-sm-4">Numer albumu</dt>
+                <dd class="col-sm-8">@Model.NumerAlbumu</dd>
+
+                <dt class="col-sm-4">E-mail</dt>
+                <dd class="col-sm-8">@Model.Email</dd>
+
+                <dt class="col-sm-4">Kierunek studiów</dt>
+                <dd class="col-sm-8">@Model.KierunekStudiow</dd>
+
+                <dt class="col-sm-4">Stopień studiów</dt>
+                <dd class="col-sm-8">@Model.StopienStudiow</dd>
+
+                <dt class="col-sm-4">Forma studiów</dt>
+                <dd class="col-sm-8">@Model.FormaStudiow</dd>
+
+                <dt class="col-sm-4">Semestr</dt>
+                <dd class="col-sm-8">@Model.Semestr</dd>
+
+                <dt class="col-sm-4">Rok akademicki</dt>
+                <dd class="col-sm-8">@Model.RokAkademicki</dd>
+
+                <dt class="col-sm-4">Nazwa przedmiotu</dt>
+                <dd class="col-sm-8">@Model.NazwaPrzedmiotu</dd>
+
+                <dt class="col-sm-4">Prowadzący</dt>
+                <dd class="col-sm-8">@Model.Prowadzacy</dd>
+
+                <dt class="col-sm-4">Data egzaminu</dt>
+                <dd class="col-sm-8">@Model.DataEgzaminu.ToString("dd.MM.yyyy")</dd>
+
+                <dt class="col-sm-4">Uzasadnienie</dt>
+                <dd class="col-sm-8">@Model.Uzasadnienie</dd>
+            </dl>
+        </div>
+
+        <div class="card-footer">
+            <a asp-action="Index" class="btn btn-secondary">
+                Wróć do listy
+            </a>
+        </div>
+    </div>
+</div>

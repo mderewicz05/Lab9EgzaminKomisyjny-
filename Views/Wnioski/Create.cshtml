@@ -1,0 +1,164 @@
+﻿@model Lab9EgzaminKomisyjny.Models.WniosekEgzaminKomisyjny
+
+@{
+    ViewData["Title"] = "Nowy wniosek";
+}
+
+<div class="container mt-4">
+    <h1>Wniosek o przeprowadzenie egzaminu komisyjnego</h1>
+    <p class="text-muted">Wypełnij wszystkie 15 pozycji formularza.</p>
+
+    <form asp-action="Create" method="post" class="mt-4">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">
+                Dane podstawowe
+            </div>
+
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Miejscowosc" class="form-label"></label>
+                        <input asp-for="Miejscowosc" class="form-control" />
+                        <span asp-validation-for="Miejscowosc" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="DataZlozenia" class="form-label"></label>
+                        <input asp-for="DataZlozenia" class="form-control" />
+                        <span asp-validation-for="DataZlozenia" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">
+                Dane studenta
+            </div>
+
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Imie" class="form-label"></label>
+                        <input asp-for="Imie" class="form-control" />
+                        <span asp-validation-for="Imie" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Nazwisko" class="form-label"></label>
+                        <input asp-for="Nazwisko" class="form-control" />
+                        <span asp-validation-for="Nazwisko" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="NumerAlbumu" class="form-label"></label>
+                        <input asp-for="NumerAlbumu" class="form-control" />
+                        <span asp-validation-for="NumerAlbumu" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">
+                Dane studiów
+            </div>
+
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="KierunekStudiow" class="form-label"></label>
+                        <input asp-for="KierunekStudiow" class="form-control" />
+                        <span asp-validation-for="KierunekStudiow" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="StopienStudiow" class="form-label"></label>
+                        <select asp-for="StopienStudiow" class="form-select">
+                            <option value="">Wybierz...</option>
+                            <option>I stopnia</option>
+                            <option>II stopnia</option>
+                        </select>
+                        <span asp-validation-for="StopienStudiow" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="FormaStudiow" class="form-label"></label>
+                        <select asp-for="FormaStudiow" class="form-select">
+                            <option value="">Wybierz...</option>
+                            <option>stacjonarne</option>
+                            <option>niestacjonarne</option>
+                        </select>
+                        <span asp-validation-for="FormaStudiow" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="Semestr" class="form-label"></label>
+                        <input asp-for="Semestr" class="form-control" />
+                        <span asp-validation-for="Semestr" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="RokAkademicki" class="form-label"></label>
+                        <input asp-for="RokAkademicki" class="form-control" placeholder="2025/2026" />
+                        <span asp-validation-for="RokAkademicki" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">
+                Dane egzaminu
+            </div>
+
+            <div class="card-body">
+                <div class="mb-3">
+                    <label asp-for="NazwaPrzedmiotu" class="form-label"></label>
+                    <input asp-for="NazwaPrzedmiotu" class="form-control" />
+                    <span asp-validation-for="NazwaPrzedmiotu" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Prowadzacy" class="form-label"></label>
+                    <input asp-for="Prowadzacy" class="form-control" />
+                    <span asp-validation-for="Prowadzacy" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="DataEgzaminu" class="form-label"></label>
+                    <input asp-for="DataEgzaminu" class="form-control" />
+                    <span asp-validation-for="DataEgzaminu" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Uzasadnienie" class="form-label"></label>
+                    <textarea asp-for="Uzasadnienie" class="form-control" rows="5"></textarea>
+                    <span asp-validation-for="Uzasadnienie" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Zapisz wniosek
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Wróć do listy
+        </a>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
